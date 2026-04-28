@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareInject — Smart Healthcare Injection Service</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== Navigation ===================== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-shield-heart"></i>
+                CareInject
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#check-injection">Check Injection</a></li>
+                <li><a href="#request-nurse">Request Nurse</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+        <ul class="mobile-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#check-injection">Check Injection</a></li>
+            <li><a href="#request-nurse">Request Nurse</a></li>
+        </ul>
+    </div>
+
+    <main>
+
+        <!-- ===================== Hero Section ===================== -->
+        <section id="home" class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">Trusted by 500+ Hospitals</span>
+                    <h1>Smart Healthcare<br><span>Injection Service</span></h1>
+                    <p>Connecting immunocompromised patients with hospitals for seamless injection availability checks and at-home nurse administration.</p>
+                    <div class="hero-buttons">
+                        <a href="#check-injection" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Check Injection Availability
+                        </a>
+                        <a href="#request-nurse" class="btn btn-secondary">
+                            <i class="fa-solid fa-house-medical"></i>
+                            Request a Nurse
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-circle">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <div class="float-icon fi-1"><i class="fa-solid fa-syringe"></i></div>
+                    <div class="float-icon fi-2"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div class="float-icon fi-3"><i class="fa-solid fa-user-nurse"></i></div>
+                    <div class="float-icon fi-4"><i class="fa-solid fa-capsules"></i></div>
+                    <div class="float-icon fi-5"><i class="fa-solid fa-hospital"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Stats Bar ===================== -->
+        <section class="stats-bar" aria-label="Statistics">
+            <div class="container stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Partner Hospitals</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Patients Served</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Nurse Availability</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Check Injection Section ===================== -->
+        <section id="check-injection" class="section section-blue">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-icon"><i class="fa-solid fa-syringe"></i></div>
+                    <h2>Check Injection Availability</h2>
+                    <p>Verify if your required injection is in stock before visiting the hospital</p>
+                </div>
+                <div class="form-layout reveal">
+
+                    <!-- Form Column -->
+                    <div class="form-card">
+                        <form id="checkForm" novalidate>
+                            <div class="form-group">
+                                <label for="patientName">Patient Name</label>
+                                <input type="text" id="patientName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="injectionType">Injection Type</label>
+                                <select id="injectionType" required>
+                                    <option value="">Select injection type</option>
+                                    <option value="Influenza (Flu) Vaccine">Influenza (Flu) Vaccine</option>
+                                    <option value="COVID-19 Booster">COVID-19 Booster</option>
+                                    <option value="Hepatitis B Vaccine">Hepatitis B Vaccine</option>
+                                    <option value="Pneumococcal Vaccine">Pneumococcal Vaccine</option>
+                                    <option value="Rabies Vaccine">Rabies Vaccine</option>
+                                    <option value="Tetanus Toxoid">Tetanus Toxoid</option>
+                                    <option value="Immunoglobulin (IVIG)">Immunoglobulin (IVIG)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="hospital">Hospital</label>
+                                <select id="hospital" required>
+                                    <option value="">Select hospital</option>
+                                    <option value="City General Hospital">City General Hospital</option>
+                                    <option value="St. Mary's Medical Center">St. Mary's Medical Center</option>
+                                    <option value="Greenfield Community Hospital">Greenfield Community Hospital</option>
+                                    <option value="Riverside Health Clinic">Riverside Health Clinic</option>
+                                    <option value="Metro Health Institute">Metro Health Institute</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                Check Status
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Result Column -->
+                    <div class="result-area" id="resultArea">
+                        <div class="result-placeholder" id="resultPlaceholder">
+                            <i class="fa-solid fa-clipboard-question"></i>
+                            <p>Fill in the form and click "Check Status" to see availability</p>
+                        </div>
+                        <!-- Result card injected by JavaScript -->
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Request Nurse Section ===================== -->
+        <section id="request-nurse" class="section section-green">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-icon"><i class="fa-solid fa-house-medical"></i></div>
+                    <h2>Request a Home Nurse</h2>
+                    <p>Get professional injection administration at your doorstep</p>
+                </div>
+                <div class="form-layout reveal">
+
+                    <!-- Form Column -->
+                    <div class="form-card">
+                        <form id="nurseForm" novalidate>
+                            <div class="form-group">
+                                <label for="nurseName">Patient Name</label>
+                                <input type="text" id="nurseName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" placeholder="Enter your full address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="preferredTime">Preferred Time</label>
+                                <input type="datetime-local" id="preferredTime" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Request Nurse
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Info Column -->
+                    <div class="info-area">
+                        <div class="info-card">
+                            <h3>How It Works</h3>
+                            <div class="steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-text">Fill in your details and preferred time</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-text">A certified nurse is assigned to your request</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-text">Nurse arrives at your location on time</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-text">Injection administered safely at home</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="success-message" id="successMessage" role="alert">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <p>Your request has been sent successfully</p>
+                            <span>A nurse will be assigned shortly</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Hospital Dashboard ===================== -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                    <h2>Hospital Dashboard</h2>
+                    <p>Real-time injection inventory overview</p>
+                </div>
+                <div class="dashboard-grid reveal">
+
+                    <div class="dash-card">
+                        <div class="dash-top">
+                            <div class="dash-icon"><i class="fa-solid fa-syringe"></i></div>
+                            <span class="dash-status available">Available</span>
+                        </div>
+                        <h3 class="dash-name">Influenza Vaccine</h3>
+                        <div class="dash-quantity">
+                            <span class="qty-label">In Stock</span>
+                            <span class="qty-number">120</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-top">
+                            <div class="dash-icon"><i class="fa-solid fa-virus"></i></div>
+                            <span class="dash-status available">Available</span>
+                        </div>
+                        <h3 class="dash-name">COVID-19 Booster</h3>
+                        <div class="dash-quantity">
+                            <span class="qty-label">In Stock</span>
+                            <span class="qty-number">45</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-top">
+                            <div class="dash-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                            <span class="dash-status unavailable">Not Available</span>
+                        </div>
+                        <h3 class="dash-name">Hepatitis B Vaccine</h3>
+                        <div class="dash-quantity">
+                            <span class="qty-label">In Stock</span>
+                            <span class="qty-number">0</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-top">
+                            <div class="dash-icon"><i class="fa-solid fa-lungs"></i></div>
+                            <span class="dash-status available">Available</span>
+                        </div>
+                        <h3 class="dash-name">Pneumococcal Vaccine</h3>
+                        <div class="dash-quantity">
+                            <span class="qty-label">In Stock</span>
+                            <span class="qty-number">78</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-top">
+                            <div class="dash-icon"><i class="fa-solid fa-dog"></i></div>
+                            <span class="dash-status unavailable">Not Available</span>
+                        </div>
+                        <h3 class="dash-name">Rabies Vaccine</h3>
+                        <div class="dash-quantity">
+                            <span class="qty-label">In Stock</span>
+                            <span class="qty-number">0</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-top">
+                            <div class="dash-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                            <span class="dash-status available">Available</span>
+                        </div>
+                        <h3 class="dash-name">Tetanus Toxoid</h3>
+                        <div class="dash-quantity">
+                            <span class="qty-label">In Stock</span>
+                            <span class="qty-number">95</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== Footer ===================== -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    CareInject
+                </div>
+                <p>Connecting immunocompromised patients with reliable healthcare services since 2020. Your safety is our priority.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#check-injection">Check Injection</a></li>
+                    <li><a href="#request-nurse">Request Nurse</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fa-solid fa-phone"></i> +1 (800) 123-4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> support@careinject.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Healthcare Ave, Medical City</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 CareInject. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
